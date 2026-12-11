@@ -147,7 +147,7 @@ export const TestimonialSection = () => {
           <div
             className="testimonial-carousel-track"
             style={{
-              transform: `translateX(calc(50% - 371px - ${currentIndex * 808}px + ${dragOffset}px))`,
+              transform: `translateX(calc(var(--card-width) / -2 - ${currentIndex} * (var(--card-width) + var(--card-gap)) + ${dragOffset}px))`,
               transition: isDragging ? 'none' : 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
             }}
           >

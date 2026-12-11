@@ -1,5 +1,6 @@
 import React from 'react';
 import './HeroSection.css';
+import { HeroTechIcons } from './HeroTechIcons';
 
 // Using provided local figma assets
 import imgVector1 from '../assets/1b029b506cdf9d283a1fad3bf79fc6a93df82af7.svg';
@@ -32,6 +33,7 @@ export const HeroSection = () => {
       <div className="hero-portrait-wrapper">
         <img className="hero-portrait-bg" src={imgEllipse2} alt="Background Shape" fetchpriority="high" />
         <img className="hero-portrait-img" src={imgYoungWoman} alt="Jenny - Product Designer" fetchpriority="high" />
+        <HeroTechIcons />
 
         <div className="hero-actions">
           <button

@@ -273,11 +273,18 @@
   .hero-container {
     height: auto;
     min-height: auto;
-    padding: 20px 20px 60px 20px;
+    /* extra bottom space: the next section overlaps by 120px (margin-top: -120px) */
+    padding: 20px 20px 160px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
+  }
+
+  .hero-content,
+  .hero-portrait-wrapper {
+    /* the desktop animation ends at translate(-50%), which pushes these off-screen here */
+    animation-name: slideUp;
   }
 
   .hero-content {
@@ -293,6 +300,12 @@
     font-size: 64px;
     max-width: 100%;
     margin-top: 15px;
+    margin-bottom: 20px;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    white-space: nowrap;
   }
 
   .hero-portrait-wrapper {
@@ -302,23 +315,26 @@
     transform: none;
     width: 100%;
     max-width: 500px;
-    height: 250px;
+    height: auto;
+    /* same 2:1 shape as desktop, so the photo and icons keep their proportions */
+    aspect-ratio: 2 / 1;
     margin-top: 60px;
   }
 
+  /* desktop proportions in relative units: 636/812 tall, 34% above, 90px of 636 clipped */
   .hero-portrait-img {
-    top: -90px;
-    left: -40px;
-    width: 580px;
+    top: -34%;
+    left: 0;
+    width: 100%;
     height: auto;
+    aspect-ratio: 812 / 636;
+    clip-path: inset(0 0 14.2% 0);
   }
 
   .hero-actions {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    margin-top: 20px;
+    bottom: 6%;
+    height: auto;
+    padding: 6px;
   }
 
   .hero-quote {
@@ -347,27 +363,18 @@
 
   .hero-portrait-wrapper {
     max-width: 400px;
-    height: 200px;
     margin-top: 40px;
-  }
-
-  .hero-portrait-img {
-    top: -70px;
-    left: -30px;
-    width: 460px;
   }
 
   .hero-btn-primary,
   .hero-btn-secondary {
-    font-size: 20px;
+    font-size: 18px;
     padding: 8px 16px;
   }
 
   .hero-actions {
-    height: auto;
     border-radius: 30px;
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 4px;
   }
 }
 
@@ -377,15 +384,14 @@
   }
 
   .hero-portrait-wrapper {
-    max-width: 320px;
-    height: 160px;
+    max-width: 360px;
     margin-top: 30px;
   }
 
-  .hero-portrait-img {
-    top: -55px;
-    left: -25px;
-    width: 370px;
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    font-size: 15px;
+    padding: 6px 12px;
   }
 
   .hero-quote-text {
@@ -398,5 +404,133 @@
 
   .hero-experience-text {
     font-size: 16px;
+  }
+}
+/* Floating technology icons around the portrait */
+.hero-tech-icons {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-tech-icon {
+  position: absolute;
+  opacity: 0;
+  animation:
+    heroTechPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay) forwards,
+    heroTechFloat var(--float-duration) ease-in-out var(--float-delay) infinite;
+  pointer-events: auto;
+}
+
+.hero-tech-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  font-size: 30px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-tech-icon:hover .hero-tech-icon-box {
+  transform: scale(1.15) rotate(-4deg);
+  box-shadow: 0 12px 30px rgba(253, 133, 58, 0.45);
+}
+
+/* Label tooltip on hover */
+.hero-tech-icon::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #171717;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero-tech-icon:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes heroTechPop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes heroTechFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-tech-icon--minor {
+    display: none;
+  }
+
+  .hero-tech-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-tech-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tech-icon {
+    animation: none;
+    opacity: 1;
   }
 }

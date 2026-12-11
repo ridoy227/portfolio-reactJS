@@ -152,6 +152,8 @@
   display: flex;
   gap: var(--card-gap);
   width: max-content;
+  /* start at the viewport centre; the transform then centres the active card */
+  margin-left: 50%;
   will-change: transform;
 }
 
