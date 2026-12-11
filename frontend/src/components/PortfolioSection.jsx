@@ -11,10 +11,38 @@ import imgSocialApp from '../assets/social-mobile-app.jpg';
 import imgExpenseTracker from '../assets/expense-tracker.jpg';
 import moodTracker from '../assets/mood-tracker.jpg';
 import taskManager from '../assets/task-manager.jpg';
+import imgNeighbors from '../assets/neighbors-for-neighbors.jpg';
+import imgBeestera from '../assets/beestera-soccer.jpg';
+import imgElseWhen from '../assets/else-when.jpg';
 
 
 // list of items with iamge path, name
 const portfolioList = [
+  // Published App Store apps (no price range / duration: the modal skips missing fields)
+  {
+    id: 5,
+    name: 'Neighbors for Neighbors',
+    image: imgNeighbors,
+    imagePosition: 'top', // keep the app icon and name in view when cropped
+    description: 'Neighbors for Neighbors (N4N) is a trusted neighbor network for iPhone. Neighbors can offer help or ask for it, browse a neighborhood board filtered by day, week and category, and chat one-to-one with text, photos and voice messages to build stronger local communities.',
+    industries: 'Social Networking, Community'
+  },
+  {
+    id: 6,
+    name: 'Beestera Soccer',
+    image: imgBeestera,
+    imagePosition: 'top', // keep the app icon and name in view when cropped
+    description: 'Beestera Soccer is a gamified training app for young players, designed for iPad. Guided by the mascot Hex, players complete daily honey tasks, take on three-level challenges, earn honey points, levels and streaks, and see where they rank on the Hive leaderboard. Includes in-app purchases.',
+    industries: 'Sports, Education'
+  },
+  {
+    id: 7,
+    name: 'Else-When',
+    image: imgElseWhen,
+    imagePosition: 'top', // keep the app icon and name in view when cropped
+    description: 'Else-When helps people track spending habits and see what that money could become. Users log a recurring spend and how often it happens, then compare what it would have grown to if invested in the S&P 500 or companies like Apple and Microsoft over 5 to 20 years.',
+    industries: 'Finance, Personal Budgeting'
+  },
   {
     id: 1,
     name: 'Social Mobile App',
@@ -124,7 +152,7 @@ export const PortfolioSection = () => {
               onClick={() => setSelectedProject(item)}
               style={{ cursor: 'pointer' }}
             >
-              <img className="portfolio-card-bg" src={item.image} alt="Project" />
+              <img className="portfolio-card-bg" src={item.image} alt="Project" style={{ objectPosition: item.imagePosition }} />
               <div className="portfolio-card-gradient"></div>
               <div className="portfolio-card-content">
                 {/* <div className="portfolio-card-icon">
@@ -157,25 +185,31 @@ export const PortfolioSection = () => {
             </button>
 
             <div className="portfolio-modal-image-wrapper">
-              <img src={selectedProject.image} alt={selectedProject.name} className="portfolio-modal-img" />
+              <img src={selectedProject.image} alt={selectedProject.name} className="portfolio-modal-img" style={{ objectPosition: selectedProject.imagePosition }} />
             </div>
 
             <div className="portfolio-modal-info">
               <h2 className="portfolio-modal-title">{selectedProject.name}</h2>
 
               <div className="portfolio-modal-specs">
-                <div className="spec-item">
-                  <span className="spec-label">Price range</span>
-                  <span className="spec-value">{selectedProject.priceRange}</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Project duration</span>
-                  <span className="spec-value">{selectedProject.duration}</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Industries</span>
-                  <span className="spec-value">{selectedProject.industries}</span>
-                </div>
+                {selectedProject.priceRange && (
+                  <div className="spec-item">
+                    <span className="spec-label">Price range</span>
+                    <span className="spec-value">{selectedProject.priceRange}</span>
+                  </div>
+                )}
+                {selectedProject.duration && (
+                  <div className="spec-item">
+                    <span className="spec-label">Project duration</span>
+                    <span className="spec-value">{selectedProject.duration}</span>
+                  </div>
+                )}
+                {selectedProject.industries && (
+                  <div className="spec-item">
+                    <span className="spec-label">Industries</span>
+                    <span className="spec-value">{selectedProject.industries}</span>
+                  </div>
+                )}
               </div>
 
               <div className="portfolio-modal-divider"></div>

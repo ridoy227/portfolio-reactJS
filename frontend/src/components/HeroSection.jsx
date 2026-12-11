@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import './HeroSection.css';
 import { HeroTechIcons } from './HeroTechIcons';
+import { HeroCursor } from './HeroCursor';
 
 // Using provided local figma assets
 import imgVector1 from '../assets/1b029b506cdf9d283a1fad3bf79fc6a93df82af7.svg';
@@ -11,8 +12,12 @@ import imgYoungWoman from '../assets/hero_me.png';
 import imgVector from '../assets/b2effe9bec60307f97eb158dbc2f791ee7dd0eef.svg';
 
 export const HeroSection = () => {
+  const heroRef = useRef(null);
+
   return (
-    <section className="hero-container" id="home">
+    <section className="hero-container" id="home" ref={heroRef}>
+      <HeroCursor heroRef={heroRef} />
+
       {/* Decorative Vectors could go here */}
       <div className="hero-decorations">
         {/* Placeholder for complex SVG background elements */}

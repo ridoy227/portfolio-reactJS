@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import './index.css';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -11,16 +11,20 @@ import { TestimonialSection } from './components/TestimonialSection';
 import { ContactSection } from './components/ContactSection';
 import { BlogSection } from './components/BlogSection';
 import { Footer } from './components/Footer';
+import { useSectionReveal } from './hooks/useSectionReveal';
 
 function App() {
+  const containerRef = useRef(null);
+  useSectionReveal(containerRef);
+
   return (
-    <div className="app-container">
+    <div className="app-container" ref={containerRef}>
       <Header />
       <HeroSection />
       <ServiceSection />
-      <ExperienceSection />
-      <WhyHireMeSection />
       <PortfolioSection />
+      <WhyHireMeSection />
+      <ExperienceSection />
       <MarqueeSection />
       <TestimonialSection />
       <ContactSection />

@@ -34,3 +34,16 @@ body {
   min-height: 100vh;
   overflow-x: clip;
 }
+
+/* Section reveal on scroll (classes added by useSectionReveal) */
+.reveal {
+  opacity: 0;
+  translate: 0 48px;
+  transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  /* "none", not 0: a leftover translate would break position: fixed modals inside sections */
+  translate: none;
+}

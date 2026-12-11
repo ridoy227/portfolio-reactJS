@@ -74,12 +74,15 @@
   position: relative;
   width: 48px;
   flex-shrink: 0;
+  /* full row height, so the line can reach the next dot however tall the row is */
+  align-self: stretch;
 }
 
 .timeline-line {
   position: absolute;
   top: 0;
-  bottom: -90px;
+  /* row gap (margin-bottom of .experience-row) */
+  bottom: -60px;
   left: 50%;
   width: 2px;
   background-color: #e4e7ec;
@@ -120,6 +123,33 @@
   font-size: 20px;
   color: #98a2b3;
   line-height: 1.5;
+}
+
+.role-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: #fd853a;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(253, 133, 58, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease, gap 0.25s ease;
+}
+
+.role-link:hover,
+.role-link:focus-visible {
+  border-color: #fd853a;
+  gap: 10px;
+}
+
+.role-link:focus-visible {
+  outline: 2px solid #fd853a;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 /* Media Queries */
