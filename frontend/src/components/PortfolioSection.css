@@ -74,7 +74,7 @@
 .portfolio-card {
   position: relative;
   width: 633px;
-  height: 371px;
+  height: 414px;
   border-radius: 20px;
   flex-shrink: 0;
   overflow: hidden;
@@ -296,7 +296,7 @@
 
   .portfolio-card {
     width: 500px;
-    height: 300px;
+    height: 330px;
   }
 
   .portfolio-spacer {
@@ -347,7 +347,7 @@
 
   .portfolio-card {
     width: 290px;
-    height: 200px;
+    height: 210px;
   }
 
   .portfolio-spacer {
@@ -384,7 +384,7 @@
 @media (max-width: 480px) {
   .portfolio-card {
     width: 260px;
-    height: 180px;
+    height: 190px;
   }
 
   .portfolio-spacer {
@@ -396,169 +396,425 @@
   }
 }
 
-/* Details Modal Styles */
-.portfolio-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.75);
+/* Card chip: headline estimate */
+.portfolio-card-impact {
+  /* top-right, clear of the app icon and name at top-left */
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.portfolio-modal-card {
-  background-color: #ffffff;
-  width: 100%;
-  max-width: 800px;
-  border-radius: 24px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  display: flex;
-  flex-direction: column;
-  max-height: 90vh;
-  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.portfolio-modal-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.9);
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: #171717;
-  transition: background-color 0.2s, transform 0.2s;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-}
-
-.portfolio-modal-close:hover {
-  background-color: #ffffff;
-  transform: scale(1.05);
-}
-
-.portfolio-modal-image-wrapper {
-  width: 100%;
-  height: 380px;
-  overflow: hidden;
-  flex-shrink: 0;
-  position: relative;
-}
-
-.portfolio-modal-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.portfolio-modal-info {
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  overflow-y: auto;
-  box-sizing: border-box;
-}
-
-.portfolio-modal-title {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: 36px;
+  font-size: 16px;
   color: #1d2939;
-  margin: 0;
 }
 
-.portfolio-modal-specs {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  width: 100%;
-}
-
-.spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1 1 180px;
-}
-
-.spec-label {
-  font-family: 'Inter', sans-serif;
+.portfolio-card-impact-sub {
+  font-weight: 500;
   font-size: 13px;
   color: #667085;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
 }
 
-.spec-value {
+/* ===== Projected business impact (PortfolioImpact.jsx) ===== */
+.impact {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fffaf5;
+  border: 1px solid #fde4d2;
+}
+
+.impact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.impact-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
   font-family: 'Outfit', sans-serif;
   font-weight: 600;
   font-size: 20px;
-  color: #344054;
+  color: #1d2939;
 }
 
-.portfolio-modal-divider {
-  height: 1px;
-  background-color: #f2f4f7;
-  width: 100%;
+.impact-title svg {
+  color: #d9600f;
 }
 
-.portfolio-modal-desc {
+.impact-badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #fdba8c;
   font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b4490a;
+}
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.impact-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #f2f4f7;
+}
+
+.impact-stat-value {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  color: #1d2939;
+}
+
+.impact-stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #667085;
+}
+
+.impact-chart {
+  padding: 16px 16px 8px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #f2f4f7;
+}
+
+.impact-chart-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #344054;
+  margin-bottom: 4px;
+}
+
+.impact-chart-plot {
+  position: relative;
+}
+
+.impact-chart-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.impact-grid {
+  stroke: #f2f4f7;
+  stroke-width: 1;
+}
+
+.impact-axis {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  fill: #98a2b3;
+}
+
+.impact-line {
+  fill: none;
+  stroke: #d9600f;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.impact-dot {
+  fill: #d9600f;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.impact-end-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  fill: #1d2939;
+}
+
+.impact-crosshair {
+  stroke: #98a2b3;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.impact-tooltip {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1d2939;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+
+.impact-tooltip-month {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #d0d5dd;
+}
+
+.impact-tooltip-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
   font-size: 16px;
+  color: #ffffff;
+}
+
+.impact-explanation {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   line-height: 1.6;
   color: #475467;
+}
+
+.impact-footnote {
   margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #667085;
 }
 
 @media (max-width: 768px) {
-  .portfolio-modal-card {
-    max-height: 95vh;
+  .impact {
+    padding: 18px;
   }
-  
-  .portfolio-modal-image-wrapper {
-    height: 240px;
+
+  .impact-stats {
+    grid-template-columns: 1fr;
   }
-  
-  .portfolio-modal-info {
-    padding: 24px;
-    gap: 20px;
+
+  .impact-stat {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 14px;
   }
-  
-  .portfolio-modal-title {
-    font-size: 28px;
+
+  .impact-stat-value {
+    font-size: 22px;
+    flex-shrink: 0;
   }
-  
-  .spec-value {
-    font-size: 18px;
+
+  .portfolio-card-impact {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .portfolio-card-impact-sub {
+    font-size: 11px;
+  }
+}
+
+/* ===== Active card + always-visible project details ===== */
+.portfolio-card {
+  transition: box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+/* room for the active card's ring, which the scroll container would otherwise clip */
+.portfolio-carousel {
+  padding: 6px 4px 26px;
+}
+
+.portfolio-card.is-active {
+  box-shadow: 0 0 0 3px #fd853a, 0 8px 18px rgba(253, 133, 58, 0.22);
+}
+
+.portfolio-spotlight {
+  width: 100%;
+  max-width: 1290px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 40px;
+  align-items: start;
+  /* keeps the page from jumping as descriptions change length */
+  min-height: 560px;
+  animation: spotlightIn 0.5s ease both;
+}
+
+.portfolio-spotlight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.portfolio-spotlight-kicker {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9600f;
+}
+
+.portfolio-spotlight-title {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #1d2939;
+}
+
+.portfolio-spotlight-tags {
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f2f4f7;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #344054;
+}
+
+.portfolio-spotlight-desc {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #475467;
+}
+
+@keyframes spotlightIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .portfolio-spotlight {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-spotlight-title {
+    font-size: 30px;
+  }
+
+  .portfolio-spotlight-desc {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-spotlight {
+    animation: none;
+  }
+}
+
+/* ===== Prev / next arrows ===== */
+.portfolio-carousel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1290px;
+}
+
+.portfolio-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border-radius: 50%;
+  border: 1px solid #eaecf0;
+  background: #ffffff;
+  color: #171717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.portfolio-nav:hover,
+.portfolio-nav:focus-visible {
+  background: #fd853a;
+  border-color: #fd853a;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.portfolio-nav:focus-visible {
+  outline: 2px solid #fd853a;
+  outline-offset: 3px;
+}
+
+.portfolio-nav--prev {
+  left: -26px;
+}
+
+.portfolio-nav--next {
+  right: -26px;
+}
+
+.portfolio-card:focus-visible {
+  outline: 3px solid #171717;
+  outline-offset: 3px;
+}
+
+/* dots are buttons now */
+.portfolio-pagination .dot {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .portfolio-nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    font-size: 20px;
+  }
+
+  .portfolio-nav--prev {
+    left: -8px;
+  }
+
+  .portfolio-nav--next {
+    right: -8px;
   }
 }
