@@ -19,13 +19,12 @@
   padding: 20px 0;
   display: flex;
   z-index: 10;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .marquee-section-track {
   display: flex;
   width: max-content;
-  animation: scrollMarqueeSection 20s linear infinite;
+  animation: scrollMarqueeSection 40s linear infinite;
 }
 
 .marquee-section-content {
@@ -37,12 +36,16 @@
 
 .marquee-section-tag {
   font-family: 'Outfit', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 24px;
   color: #171717;
-  text-transform: uppercase;
   white-space: nowrap;
-  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-section-track {
+    animation: none;
+  }
 }
 
 @keyframes scrollMarqueeSection {

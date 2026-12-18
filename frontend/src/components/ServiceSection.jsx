@@ -5,10 +5,6 @@ import {
   LuMessagesSquare, LuClipboardList, LuCodeXml, LuShieldCheck, LuSend, LuMessageCircleHeart,
 } from 'react-icons/lu';
 
-import imgServiceBg from '../assets/service-bg.png';
-import imgServiceStar1 from '../assets/service-star-1.png';
-import imgServiceStar2 from '../assets/service-star-2.png';
-import imgServiceStar3 from '../assets/service-star-3.png';
 
 // How long each step stays active during the automatic cycle
 const STEP_MS = 4500;
@@ -17,42 +13,42 @@ const STEPS = [
   {
     label: 'Understand',
     Icon: LuMessagesSquare,
-    title: 'Understand Your Goals',
+    title: 'Understand your goals',
     description:
       'Every project starts with a focused conversation about your business, your users and your constraints. I ask the right questions, clarify the scope and turn ideas into clear requirements we both agree on.',
   },
   {
     label: 'Plan',
     Icon: LuClipboardList,
-    title: 'Plan the Right Solution',
+    title: 'Plan the right solution',
     description:
       'I analyze the problem, choose the architecture and tech stack, and break the work into milestones with realistic timelines, so you know exactly what will be built and when.',
   },
   {
     label: 'Develop',
     Icon: LuCodeXml,
-    title: 'Build with AI-Powered Speed',
+    title: 'Build clean, scalable code',
     description:
-      'I write clean, scalable code and use AI-powered tools to move faster: generating boilerplate, reviewing code and exploring options, without cutting corners on quality.',
+      'I write clean, scalable code and use AI tools to move faster: generating boilerplate, reviewing code and exploring options, without cutting corners on quality.',
   },
   {
     label: 'Test',
     Icon: LuShieldCheck,
-    title: 'Test & Verify Everything',
+    title: 'Test on real devices',
     description:
       'Each feature is tested on real devices and edge cases with automated and manual checks, so what reaches your users is stable, fast and ready for release.',
   },
   {
     label: 'Update',
     Icon: LuSend,
-    title: 'Keep You in the Loop',
+    title: 'Keep you in the loop',
     description:
       'You get regular progress updates, demo builds and clear notes on what changed. No surprises, just transparent communication at every milestone.',
   },
   {
     label: 'Feedback',
     Icon: LuMessageCircleHeart,
-    title: 'Refine Through Feedback',
+    title: 'Refine through feedback',
     description:
       'I collect your feedback and real user insights, prioritize the improvements and carry them into the next iteration, so the product keeps getting better.',
   },
@@ -116,30 +112,12 @@ export const ServiceSection = () => {
   return (
     <section className="service-container" id="service" ref={sectionRef}>
       <div className="service-wrapper">
-        {/* Background Layer */}
-        <div className="service-bg-layer">
-          <div className="service-bg-color"></div>
-          <img className="service-bg-image" src={imgServiceBg} alt="" />
-        </div>
-
-        {/* 3D Abstract Shapes */}
-        <div className="service-decorations">
-          <img className="service-abstract-1 floating-1" src={imgServiceStar1} alt="" />
-          <div className="service-abstract-2-wrapper floating-2">
-            <img className="service-abstract-2" src={imgServiceStar3} alt="" />
-          </div>
-          <div className="service-abstract-3-wrapper floating-3">
-            <img className="service-abstract-3" src={imgServiceStar2} alt="" />
-          </div>
-        </div>
-
-        {/* Content Header */}
         <div className="service-header">
           <h2 className="service-title">
             How I <span className="highlight">Work</span>
           </h2>
           <p className="service-subtitle">
-            A clear, repeatable workflow, from the first conversation to every next improvement.
+            A clear, repeatable workflow, from the first conversation to every next improvement
           </p>
         </div>
 
@@ -179,7 +157,6 @@ export const ServiceSection = () => {
             </svg>
 
             <div className="workflow-hub" aria-hidden="true">
-              <div className="workflow-hub-orbit" />
               <span className="workflow-hub-number">{pad(active + 1)}</span>
               <span className="workflow-hub-total">of {pad(STEPS.length)}</span>
             </div>

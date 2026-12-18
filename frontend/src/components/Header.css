@@ -1,18 +1,16 @@
 .header-container {
-  backdrop-filter: blur(7.5px);
-  -webkit-backdrop-filter: blur(7.5px);
   background-color: #ffffff;
   border: 1px solid #e4e7ec;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 20px;
+  padding: 4px;
   position: sticky;
   top: 20px;
   z-index: 1000;
-  border-radius: 50px;
+  border-radius: 48px;
   width: max-content;
-  gap: 10px;
+  gap: 4px;
   margin: 20px auto;
   transition: transform 0.3s ease-in-out;
 }
@@ -26,30 +24,34 @@
   align-items: center;
   justify-content: center;
   padding: 10px 20px;
-  border-radius: 60px;
+  border-radius: 40px;
   font-family: 'Outfit', system-ui, sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #171717;
+  color: #475467;
   text-decoration: none;
   cursor: pointer;
   border: none;
   background: transparent;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 
 .nav-link:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: #f9fafb;
+  color: #171717;
 }
 
+/* current section: a quiet surface step, the orange stays with the one action */
 .nav-link.active {
-  background-color: #fd853a;
-  color: white;
-  font-weight: 700;
+  background-color: #f2f4f7;
+  color: #171717;
+  font-weight: 500;
 }
 
-.nav-link.active:hover {
-  background-color: #e57530;
+.nav-link:focus-visible,
+.header-btn-primary:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
 }
 
 .logo-container {
@@ -105,27 +107,27 @@
 
 .header-btn-primary {
   background-color: #fd853a;
-  color: white;
+  color: #171717;
   font-family: 'Outfit', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 16px;
   padding: 10px 24px;
-  border-radius: 60px;
+  border-radius: 40px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-left: 10px;
+  transition: background-color 0.15s ease-out;
+  margin-left: 8px;
 }
 
 .header-btn-primary:hover {
-  background-color: #e57530;
+  background-color: #f47524;
 }
 
 @media (max-width: 768px) {
   .header-btn-primary {
     padding: 8px 16px;
     font-size: 14px;
-    margin-left: 5px;
+    margin-left: 4px;
   }
 }
 

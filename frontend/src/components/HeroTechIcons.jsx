@@ -51,13 +51,12 @@ export const HeroTechIcons = () => (
         style={{
           left: `${(x / W) * 100}%`,
           top: `${(y / H) * 100}%`,
-          '--float-delay': `${(i % 7) * -0.6}s`,
-          '--float-duration': `${4 + (i % 4) * 0.7}s`,
-          '--pop-delay': `${0.6 + i * 0.05}s`,
+          '--brand': color,
+          '--pop-delay': `${0.3 + i * 0.02}s`,
         }}
       >
         <span className="hero-tech-icon-box">
-          <Icon color={color} aria-hidden="true" />
+          <Icon aria-hidden="true" />
           <span className="sr-only">{label}</span>
         </span>
       </li>

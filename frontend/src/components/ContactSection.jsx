@@ -10,19 +10,20 @@ export const ContactSection = () => {
   return (
     <section className="contact-container" id="contact">
       <h2 className="contact-title">
-        Have an Awsome Project Idea? <span className="highlight">Let's Discuss</span>
+        Have an app idea? <span className="highlight">Let's discuss</span>
       </h2>
 
       <div className="contact-form-wrapper">
         <div className="contact-form">
           <div className="contact-input-group">
             <div className="contact-icon-wrapper">
-              <img src={imgVuesaxBoldSms} alt="SMS" style={{ width: '32px', height: '32px' }} />
+              <img src={imgVuesaxBoldSms} alt="" style={{ width: '24px', height: '24px' }} />
             </div>
             <input
               type="email"
               className="contact-input"
-              placeholder="Enter Email Address"
+              placeholder="Your email"
+              aria-label="Your email"
             />
           </div>
           <button className="contact-btn">Send</button>
@@ -30,16 +31,16 @@ export const ContactSection = () => {
 
         <div className="contact-badges">
           <div className="contact-badge">
-            <img src={imgVuesaxBoldStar} alt="Star" style={{ width: '24px', height: '24px' }} />
-            <span className="contact-badge-text">4.9/5 Average Ratings</span>
+            <img src={imgVuesaxBoldStar} alt="" style={{ width: '24px', height: '24px' }} />
+            <span className="contact-badge-text">4.9/5 average rating</span>
           </div>
           <div className="contact-badge">
-            <img src={imgVuesaxBoldAward} alt="Award" style={{ width: '24px', height: '24px' }} />
-            <span className="contact-badge-text">25+ Winning Awards</span>
+            <img src={imgVuesaxBoldAward} alt="" style={{ width: '24px', height: '24px' }} />
+            <span className="contact-badge-text">25+ awards won</span>
           </div>
           <div className="contact-badge">
-            <img src={imgVuesaxBoldShieldTick} alt="Shield" style={{ width: '24px', height: '24px' }} />
-            <span className="contact-badge-text">Certified Product Designer</span>
+            <img src={imgVuesaxBoldShieldTick} alt="" style={{ width: '24px', height: '24px' }} />
+            <span className="contact-badge-text">Certified product designer</span>
           </div>
         </div>
       </div>

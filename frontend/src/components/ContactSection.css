@@ -3,16 +3,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 98px 0;
+  gap: 8px;
+  padding: 96px 0;
   width: 100%;
 }
 
 .contact-title {
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 64px;
-  color: #344054;
+  color: #171717;
   text-align: center;
   max-width: 799px;
   line-height: 1.1;
@@ -27,35 +27,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 32px;
 }
 
 .contact-form {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  backdrop-filter: blur(7.5px);
-  -webkit-backdrop-filter: blur(7.5px);
   border: 1px solid #e4e7ec;
-  border-radius: 50px;
-  padding: 14px;
+  border-radius: 44px;
+  padding: 12px;
   width: 832px;
   max-width: 100%;
-  height: 86px;
+  height: 88px;
   background-color: white;
 }
 
 .contact-input-group {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 16px;
 }
 
 .contact-icon-wrapper {
   background-color: #ffead5;
   width: 64px;
-  height: 58px;
-  border-radius: 50px;
+  height: 64px;
+  border-radius: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,7 +65,7 @@
   font-family: 'Urbanist', sans-serif;
   font-weight: 500;
   font-size: 20px;
-  color: black;
+  color: #171717;
   width: 300px;
   background: transparent;
 }
@@ -78,20 +76,29 @@
 
 .contact-btn {
   background-color: #fd853a;
-  color: white;
-  font-family: 'Urbanist', sans-serif;
+  color: #171717;
+  font-family: 'Outfit', sans-serif;
   font-weight: 500;
   font-size: 20px;
-  padding: 15px 40px;
-  border-radius: 60px;
+  padding: 16px 40px;
+  border-radius: 32px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.15s ease-out;
   height: 100%;
 }
 
 .contact-btn:hover {
-  background-color: #e57530;
+  background-color: #f47524;
+}
+
+.contact-form:focus-within {
+  border-color: #98a2b3;
+}
+
+.contact-btn:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
 }
 
 .contact-badges {
@@ -105,14 +112,14 @@
 .contact-badge {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .contact-badge-text {
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: black;
+  color: #475467;
 }
 
 @media (max-width: 1024px) {

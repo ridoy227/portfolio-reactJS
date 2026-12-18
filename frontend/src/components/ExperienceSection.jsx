@@ -12,7 +12,7 @@ export const ExperienceSection = () => {
     {
       id: 5,
       company: "Fiverr",
-      date: "February 2022 - Present",
+      date: "Feb 2022 – Present",
       role: "Freelance Flutter Developer",
       desc: "Building cross-platform mobile apps for clients worldwide: Figma-to-Flutter UI, Firebase and REST API integration, bug fixing, and App Store and Play Store publishing",
       link: { url: "http://fiverr.com/ridoyflutterpro", label: "Visit now" }
@@ -20,7 +20,7 @@ export const ExperienceSection = () => {
     {
       id: 4,
       company: "The Double R Studio",
-      date: "November 2026 - Present",
+      date: "Nov 2026 – Present",
       role: "Co-Founder",
       desc: "Co-founded a Dhaka-based studio that designs and builds websites, landing pages and e-commerce sites for clients worldwide, with a free first preview before they buy",
       link: { url: "https://thedoublerstudio.com/", label: "Visit site" }
@@ -28,21 +28,21 @@ export const ExperienceSection = () => {
     {
       id: 3,
       company: "Softvence Agency",
-      date: "July 2024 - Present",
-      role: "Sr Flutter Developer",
-      desc: "Led a team of Flutter developers and managed the full mobile app lifecycle from architecture to deployment for international clients "
+      date: "Jul 2024 – Present",
+      role: "Senior Flutter Developer",
+      desc: "Led a team of Flutter developers and managed the full mobile app lifecycle from architecture to deployment for international clients"
     },
     {
       id: 2,
       company: "IRD Foundation, Dhaka",
-      date: "Nov 2023- April 2024",
+      date: "Nov 2023 – Apr 2024",
       role: "Flutter Developer",
       desc: "Resolved critical production bugs, enhancing app stability and user experience"
     },
     {
       id: 1,
       company: "Asia Solution XYZ",
-      date: "Oct 2022- oct 2023",
+      date: "Oct 2022 – Oct 2023",
       role: "Junior Flutter Developer",
       desc: "Worked closely with UI/UX designers and backend developers to deliver production-ready apps"
     }
@@ -51,7 +51,7 @@ export const ExperienceSection = () => {
   return (
     <section className="experience-container" id="resume">
       <h2 className="experience-title">
-        My <span className="highlight">Work Experince</span>
+        My <span className="highlight">work experience</span>
       </h2>
 
       <div className="experience-list">

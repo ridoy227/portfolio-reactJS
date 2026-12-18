@@ -9,32 +9,36 @@ export const WhyHireMeSection = () => {
       <div className="why-hire-me-container">
         <div className="why-hire-me-content">
           <div className="why-hire-me-images">
-            <img className="why-hire-me-mask" src={imgMaskGroup} alt="Why Hire Me" />
-            {/* The decorative ellipses are omitted for simplicity, but could be added via absolute positioned svgs */}
+            <img className="why-hire-me-mask" src={imgMaskGroup} alt="Ridoy pointing to his work" loading="lazy" />
           </div>
 
           <div className="why-hire-me-details">
             <h2 className="why-title">
-              Why <span className="highlight">Hire me</span>?
+              Why <span className="highlight">hire me</span>?
             </h2>
             <p className="why-desc">
-              Mobile App Developer with 7+ years of experience building high-performance mobile apps for international clients. Specialized in
-              scalable architecture (Clean Architecture) and in complex features such as real-time chat, payment systems, and offline-first
-              apps. Proven track record of publishing production apps on both App Store and Play Store. While leading small development
-              teams.</p>
+              Mobile app developer with 7+ years of experience building fast, reliable apps for international clients. I specialize in
+              Clean Architecture and complex features such as real-time chat, payment systems and offline-first apps, and I have published
+              production apps on both the App Store and Play Store while leading small development teams.
+            </p>
 
             <div className="why-stats">
               <div className="stat-item">
                 <span className="stat-number">50+</span>
-                <span className="stat-label">Project Completed</span>
+                <span className="stat-label">Projects completed</span>
               </div>
               <div className="stat-item">
                 <span className="stat-number">1M+</span>
-                <span className="stat-label">Dowloads on Stores</span>
+                <span className="stat-label">Downloads on the stores</span>
               </div>
             </div>
 
-            <button className="why-hire-btn">Hire me</button>
+            <button
+              className="why-hire-btn"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Hire me
+            </button>
           </div>
         </div>
       </div>

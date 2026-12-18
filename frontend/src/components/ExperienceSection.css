@@ -5,15 +5,15 @@
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 40px 71px;
+  padding: 40px 72px;
 }
 
 .experience-title {
   font-family: 'Outfit', sans-serif;
   font-weight: 500;
   font-size: 64px;
-  color: #344054;
-  margin-bottom: 50px;
+  color: #171717;
+  margin-bottom: 64px;
   text-align: center;
 }
 
@@ -46,24 +46,25 @@
 .experience-company-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 350px;
   text-align: right;
 }
 
 .company-name {
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 40px;
-  color: #344054;
-  line-height: 1.1;
+  font-weight: 500;
+  font-size: 36px;
+  color: #171717;
+  line-height: 1.15;
 }
 
 .company-date {
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: 24px;
-  color: #98a2b3;
+  font-size: 20px;
+  color: #667085;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Middle Column: Timeline */
@@ -105,24 +106,24 @@
 .experience-role-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   width: 444px;
 }
 
 .role-title {
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 40px;
-  color: #344054;
-  line-height: 1.2;
+  font-weight: 500;
+  font-size: 36px;
+  color: #171717;
+  line-height: 1.15;
 }
 
 .role-desc {
   font-family: 'Outfit', sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  color: #98a2b3;
-  line-height: 1.5;
+  font-weight: 400;
+  font-size: 18px;
+  color: #475467;
+  line-height: 1.6;
 }
 
 .role-link {
@@ -131,19 +132,27 @@
   gap: 6px;
   width: fit-content;
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 18px;
-  color: #fd853a;
+  /* darker shade of the brand orange, so the link text passes contrast on white */
+  color: #c2540a;
   text-decoration: none;
   border-bottom: 1.5px solid rgba(253, 133, 58, 0.35);
   padding-bottom: 2px;
-  transition: border-color 0.25s ease, gap 0.25s ease;
+  transition: border-color 0.15s ease-out;
+}
+
+.role-link svg {
+  transition: transform 0.15s ease-out;
 }
 
 .role-link:hover,
 .role-link:focus-visible {
-  border-color: #fd853a;
-  gap: 10px;
+  border-color: #c2540a;
+}
+
+.role-link:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .role-link:focus-visible {
@@ -184,8 +193,8 @@
 
   .experience-row {
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 30px;
+    gap: 16px;
+    margin-bottom: 32px;
     background-color: #f9fafb;
     border-radius: 20px;
     padding: 24px;
@@ -195,7 +204,7 @@
   .experience-company-col {
     width: 100%;
     text-align: left;
-    gap: 5px;
+    gap: 4px;
   }
 
   .experience-timeline-col {
@@ -214,6 +223,6 @@
 
   .experience-title {
     font-size: 38px;
-    margin-bottom: 30px;
+    margin-bottom: 32px;
   }
 }

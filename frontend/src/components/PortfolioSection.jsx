@@ -191,9 +191,9 @@ export const PortfolioSection = () => {
     <section className="portfolio-wrapper" id="project" ref={sectionRef}>
       <div className="portfolio-header">
         <h2 className="portfolio-title">
-          Lets have a look at my <span className="highlight">Portfolio</span>
+          Let's have a look at my <span className="highlight">portfolio</span>
         </h2>
-        <button className="see-all-btn">See All</button>
+        <button className="see-all-btn">See all</button>
       </div>
 
       <div

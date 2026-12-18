@@ -70,7 +70,7 @@ export const Header = () => {
       <a href="#blog" className={`nav-link ${activeSection === 'blog' ? 'active' : ''}`}>Blog</a>
 
       <button className="header-btn-primary" onClick={() => setIsCalendlyOpen(true)}>
-        Let's Talk
+        Let's talk
       </button>
 
       {isCalendlyOpen && (

@@ -2,11 +2,11 @@
   background-color: #272727;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
-  padding: 25px 71px;
+  padding: 48px 72px 32px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  margin-top: 85px;
+  gap: 32px;
+  margin-top: 88px;
 }
 
 /* Header */
@@ -19,7 +19,7 @@
 
 .footer-title {
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 64px;
   color: #fcfcfd;
 }
@@ -27,37 +27,43 @@
 .footer-hire-btn {
   background-color: #fd853a;
   border-radius: 60px;
-  padding: 10px 20px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   border: none;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.15s ease-out;
 }
 
 .footer-hire-btn:hover {
-  background-color: #e57530;
+  background-color: #f47524;
+}
+
+.footer-hire-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .footer-hire-btn span {
   font-family: 'Outfit', sans-serif;
   font-weight: 500;
-  font-size: 25px;
-  color: white;
+  font-size: 24px;
+  color: #171717;
 }
 
 .footer-hire-btn img {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
+  /* the arrow asset is white; darken it to sit with the dark label */
+  filter: brightness(0);
 }
 
 .footer-line {
   width: 100%;
   height: 1px;
   background-color: rgba(255, 255, 255, 0.1);
-  /* Fallback */
-  margin: 10px 0;
+  margin: 0;
 }
 
 /* Main Content */
@@ -72,7 +78,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 635px;
+  max-width: 636px;
 }
 
 .footer-logo {
@@ -85,13 +91,13 @@
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
   font-size: 20px;
-  color: #fcfcfd;
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.5;
 }
 
 .footer-socials {
   display: flex;
-  gap: 15px;
+  gap: 16px;
 }
 
 .footer-socials img {
@@ -104,29 +110,30 @@
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .footer-col-title {
   font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  color: #fd853a;
+  font-weight: 500;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .footer-link {
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #fcfcfd;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.15s ease-out;
 }
 
 .footer-link:hover {
@@ -137,14 +144,14 @@
 .footer-newsletter {
   display: flex;
   align-items: center;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  height: 51px;
+  height: 48px;
 }
 
 .footer-newsletter-input {
   background-color: white;
-  padding: 13px 14px;
+  padding: 12px 16px;
   border: none;
   outline: none;
   font-family: 'Outfit', sans-serif;
@@ -159,13 +166,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
+  width: 48px;
   height: 100%;
   cursor: pointer;
 }
 
 .footer-newsletter-btn:hover {
-  background-color: #e57530;
+  background-color: #f47524;
 }
 
 /* Bottom */
@@ -175,9 +182,8 @@
   width: 100%;
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: 20px;
-  color: white;
-  margin-top: 10px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 1024px) {
@@ -223,7 +229,7 @@
   }
 
   .footer-col {
-    gap: 15px;
+    gap: 16px;
   }
 
   .footer-newsletter-input {
@@ -235,7 +241,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 15px;
-    font-size: 16px;
+    gap: 16px;
+    font-size: 14px;
   }
 }

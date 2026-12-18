@@ -16,10 +16,13 @@ export const Footer = () => {
   return (
     <footer className="footer-container">
       <div className="footer-header">
-        <h2 className="footer-title">Lets Connect there</h2>
-        <button className="footer-hire-btn">
+        <h2 className="footer-title">Let's connect</h2>
+        <button
+          className="footer-hire-btn"
+          onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+        >
           <span>Hire me</span>
-          <img src={imgIconOutlinedDirectionsStraightArrowsUpRight} alt="Arrow" />
+          <img src={imgIconOutlinedDirectionsStraightArrowsUpRight} alt="" />
         </button>
       </div>
 
@@ -47,29 +50,29 @@ export const Footer = () => {
         <div className="footer-col">
           <h3 className="footer-col-title">Navigation</h3>
           <div className="footer-links">
-            <a href="#" className="footer-link">Home</a>
-            <a href="#" className="footer-link">About Us</a>
-            <a href="#" className="footer-link">Service</a>
-            <a href="#" className="footer-link">Resume</a>
-            <a href="#" className="footer-link">Project</a>
+            <a href="#home" className="footer-link">Home</a>
+            <a href="#about" className="footer-link">About</a>
+            <a href="#service" className="footer-link">Service</a>
+            <a href="#resume" className="footer-link">Resume</a>
+            <a href="#project" className="footer-link">Portfolio</a>
           </div>
         </div>
 
         <div className="footer-col">
           <h3 className="footer-col-title">Contact</h3>
           <div className="footer-links">
-            <a href="#" className="footer-link">+880 1405804033</a>
+            <a href="tel:+8801405804033" className="footer-link">+880 1405804033</a>
             <a href="mailto:ashiquer6364@gmail.com" className="footer-link">ashiquer6364@gmail.com</a>
-            <a href="#" className="footer-link">devridoy.netlify.app</a>
+            <a href="https://devridoy.netlify.app" className="footer-link">devridoy.netlify.app</a>
           </div>
         </div>
 
         <div className="footer-col">
           <h3 className="footer-col-title">Get the latest information</h3>
           <div className="footer-newsletter">
-            <input type="email" className="footer-newsletter-input" placeholder="Email Address" />
+            <input type="email" className="footer-newsletter-input" placeholder="Your email" aria-label="Your email" />
             <button className="footer-newsletter-btn">
-              <img src={imgSubtract} alt="Send" style={{ width: '24px', height: '24px' }} />
+              <img src={imgSubtract} alt="Subscribe" style={{ width: '24px', height: '24px' }} />
             </button>
           </div>
         </div>
@@ -78,8 +81,8 @@ export const Footer = () => {
       <div className="footer-line"></div>
 
       <div className="footer-bottom">
-        <span>Copyright© 2026 Ridoy. All Rights Reserved.</span>
-        <span>User Terms & Conditions | Privacy Policy</span>
+        <span>© 2026 Ridoy. All rights reserved.</span>
+        <span>Terms and conditions · Privacy policy</span>
       </div>
     </footer>
   );

@@ -79,7 +79,7 @@ export const HeroCursor = ({ heroRef }) => {
   return (
     <div className="hero-cursor" ref={cursorRef} aria-hidden="true">
       <div className="hero-cursor-badge">
-        {/* "HIRE ME" repeated around the circle; the ring rotates continuously */}
+        {/* "Hire me" repeated around the circle */}
         <svg className="hero-cursor-ring" viewBox="0 0 100 100">
           <defs>
             <path id="hero-cursor-circle" d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" />
@@ -87,7 +87,7 @@ export const HeroCursor = ({ heroRef }) => {
           <text>
             <textPath href="#hero-cursor-circle" textLength="232" lengthAdjust="spacing">
               {/* trailing non-breaking space keeps a gap where the text meets its start */}
-              {'HIRE ME • HIRE ME • HIRE ME •\u00A0'}
+              {'Hire me · Hire me · Hire me ·\u00A0'}
             </textPath>
           </text>
         </svg>
