@@ -1,9 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './PortfolioSection.css';
 
-import imgFrame26 from '../assets/investor-groupllc.png';
-import imgVector from '../assets/81bdce8e525ef4788fce47b9d51ca1c4127e86c6.svg';
-import imgVector1 from '../assets/3b88acfc6a5ec5ad32cd308a92fa59b742d56c2b.svg';
 
 
 import imgSocialApp from '../assets/social-mobile-app.jpg';
@@ -19,7 +16,6 @@ import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
 // time each project stays in focus before the carousel moves on
 const AUTO_ADVANCE_MS = 7000;
-const CARD_GAP = 24; // must match .portfolio-carousel gap
 
 // list of items with iamge path, name
 const portfolioList = [
@@ -158,49 +154,41 @@ const portfolioList = [
 
 
 export const PortfolioSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  // pause auto-advance while the visitor is reading (hovering)
-  const [isPaused, setIsPaused] = useState(false);
-  // bumped on every manual pick, so the auto-advance timer restarts from that item
+  const [active, setActive] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [inView, setInView] = useState(false);
+  // bumped on every manual pick, so the progress bar restarts even when re-picking the active item
   const [pickCount, setPickCount] = useState(0);
-  const carouselRef = useRef(null);
-  // ignore scroll events caused by our own smooth scrolling, so the details don't flicker through items
-  const programmaticScrollUntil = useRef(0);
+  const sectionRef = useRef(null);
+  const stripRef = useRef(null);
 
   const total = portfolioList.length;
-
-  const goTo = (index) => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
-    const itemWidth = carousel.children[0].offsetWidth;
-    programmaticScrollUntil.current = Date.now() + 800;
-    carousel.scrollTo({ left: index * (itemWidth + CARD_GAP), behavior: 'smooth' });
-    setCurrentIndex(index);
-  };
+  const project = portfolioList[active];
+  // the progress bar is the timer: it fills over AUTO_ADVANCE_MS, pauses with it, and advances on finish
+  const isRunning = inView && !isHovered;
 
   const pick = (index) => {
-    goTo((index + total) % total);
+    setActive((index + total) % total);
     setPickCount((c) => c + 1);
   };
 
+  // Only run while the section is on screen, so visitors arrive at project 1
   useEffect(() => {
-    if (isPaused) return undefined;
-    const timer = setTimeout(() => goTo((currentIndex + 1) % total), AUTO_ADVANCE_MS);
-    return () => clearTimeout(timer);
-    // goTo only reads refs and setters
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, isPaused, pickCount, total]);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleScroll = () => {
-    const carousel = carouselRef.current;
-    if (!carousel || Date.now() < programmaticScrollUntil.current) return;
-    const itemWidth = carousel.children[0].offsetWidth;
-    const newIndex = Math.round(carousel.scrollLeft / (itemWidth + CARD_GAP));
-    setCurrentIndex(Math.min(total - 1, Math.max(0, newIndex)));
-  };
+  // Keep the active thumbnail visible in the strip (phones scroll it sideways)
+  useEffect(() => {
+    const strip = stripRef.current;
+    const thumb = strip?.children[active];
+    if (!strip || !thumb || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' });
+  }, [active]);
 
   return (
-    <section className="portfolio-wrapper" id="project">
+    <section className="portfolio-wrapper" id="project" ref={sectionRef}>
       <div className="portfolio-header">
         <h2 className="portfolio-title">
           Lets have a look at my <span className="highlight">Portfolio</span>
@@ -209,100 +197,85 @@ export const PortfolioSection = () => {
       </div>
 
       <div
-        className="portfolio-content"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        className="showcase"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="portfolio-carousel-wrap">
-          <button
-            type="button"
-            className="portfolio-nav portfolio-nav--prev"
-            aria-label="Previous project"
-            onClick={() => pick(currentIndex - 1)}
-          >
-            <LuChevronLeft aria-hidden="true" />
-          </button>
-
-          <div
-            className="portfolio-carousel"
-            ref={carouselRef}
-            onScroll={handleScroll}
-          >
-            {portfolioList.map((item, index) => (
-              <div
-                key={item.id}
-                role="button"
-                tabIndex={0}
-                aria-pressed={currentIndex === index}
-                aria-label={`Show ${item.name}`}
-                className={`portfolio-card${currentIndex === index ? ' is-active' : ''}`}
-                onClick={() => pick(index)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    pick(index);
-                  }
-                }}
-              >
-                <img className="portfolio-card-bg" src={item.image} alt="" style={{ objectPosition: item.imagePosition }} />
-                <div className="portfolio-card-gradient"></div>
-                <div className="portfolio-card-content">
-                  {item.impact && (
-                    <span className="portfolio-card-impact">
-                      Est. {item.impact.stats[0].value}
-                      <span className="portfolio-card-impact-sub">by month 12</span>
-                    </span>
-                  )}
-                  <h3 className="portfolio-card-title">{item.name}</h3>
-                </div>
-              </div>
-            ))}
-            {/* lets the last card scroll to the start position, so every project can become active */}
-            <div className="portfolio-spacer" aria-hidden="true" />
-          </div>
-
-          <button
-            type="button"
-            className="portfolio-nav portfolio-nav--next"
-            aria-label="Next project"
-            onClick={() => pick(currentIndex + 1)}
-          >
-            <LuChevronRight aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="portfolio-pagination">
-          {portfolioList.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-label={`Show ${item.name}`}
-              className={`dot ${currentIndex === index ? 'active' : ''}`}
-              onClick={() => pick(index)}
-            ></button>
-          ))}
-        </div>
-
-        {/* Always-visible details of the active project, synced with the carousel */}
-        {portfolioList[currentIndex] && (
-          <div className="portfolio-spotlight" key={currentIndex} aria-live="off">
-            <div className="portfolio-spotlight-info">
-              <span className="portfolio-spotlight-kicker">
-                Project {String(currentIndex + 1).padStart(2, '0')} / {String(portfolioList.length).padStart(2, '0')}
+        {/* Stage: preview + details side by side */}
+        <div className="showcase-media">
+          <div className="showcase-media-frame">
+            <img
+              key={project.id}
+              className="showcase-media-img"
+              src={project.image}
+              alt={`${project.name} preview`}
+              style={{ objectPosition: project.imagePosition }}
+            />
+            {project.impact && (
+              <span className="showcase-media-chip">
+                Est. {project.impact.stats[0].value}
+                <span className="showcase-media-chip-sub">by month 12</span>
               </span>
-              <h3 className="portfolio-spotlight-title">{portfolioList[currentIndex].name}</h3>
-              {portfolioList[currentIndex].industries && (
-                <span className="portfolio-spotlight-tags">{portfolioList[currentIndex].industries}</span>
-              )}
-              <p className="portfolio-spotlight-desc">{portfolioList[currentIndex].description}</p>
-            </div>
-            {portfolioList[currentIndex].impact && (
-              <PortfolioImpact impact={portfolioList[currentIndex].impact} />
             )}
           </div>
-        )}
-      </div>
 
+          <div className="showcase-controls">
+            <span className="showcase-counter">
+              <strong>{String(active + 1).padStart(2, '0')}</strong> / {String(total).padStart(2, '0')}
+            </span>
+            <div className="showcase-arrows">
+              <button type="button" className="showcase-arrow" aria-label="Previous project" onClick={() => pick(active - 1)}>
+                <LuChevronLeft aria-hidden="true" />
+              </button>
+              <button type="button" className="showcase-arrow" aria-label="Next project" onClick={() => pick(active + 1)}>
+                <LuChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="showcase-details" key={project.id}>
+          {project.industries && <span className="showcase-tags">{project.industries}</span>}
+          <h3 className="showcase-title">{project.name}</h3>
+          <p className="showcase-desc">{project.description}</p>
+          {project.impact && <PortfolioImpact impact={project.impact} chartHeight={160} />}
+        </div>
+
+        {/* Selector strip: every project, with the active one's progress toward the next */}
+        <div className="showcase-strip" ref={stripRef} role="tablist" aria-label="Projects">
+          {portfolioList.map((item, index) => {
+            const isActive = index === active;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`showcase-thumb${isActive ? ' is-active' : ''}`}
+                onClick={() => pick(index)}
+              >
+                <span className="showcase-thumb-img">
+                  <img src={item.image} alt="" style={{ objectPosition: item.imagePosition }} loading="lazy" />
+                </span>
+                <span className="showcase-thumb-name">{item.name}</span>
+                <span className="showcase-thumb-progress" aria-hidden="true">
+                  {isActive && (
+                    <span
+                      key={pickCount}
+                      className="showcase-thumb-progress-fill"
+                      style={{
+                        animationDuration: `${AUTO_ADVANCE_MS}ms`,
+                        animationPlayState: isRunning ? 'running' : 'paused',
+                      }}
+                      onAnimationEnd={() => setActive((i) => (i + 1) % total)}
+                    />
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 };

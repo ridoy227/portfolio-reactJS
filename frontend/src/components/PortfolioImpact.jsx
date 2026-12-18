@@ -2,9 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { LuTrendingUp } from 'react-icons/lu';
 
 // Chart geometry in CSS pixels. The width follows the container, so text never scales down.
-const H = 200;
 const PAD = { top: 20, right: 16, bottom: 28, left: 48 };
-const PLOT_H = H - PAD.top - PAD.bottom;
 
 const money = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}K` : `$${v}`);
 
@@ -21,7 +19,7 @@ const niceTicks = (max) => {
  * Everything here is an illustrative estimate, and the UI says so in three places:
  * the "Estimate" badge, the dashed projection line and the footnote.
  */
-export const PortfolioImpact = ({ impact }) => {
+export const PortfolioImpact = ({ impact, chartHeight = 200 }) => {
   const [hover, setHover] = useState(null);
   const [W, setW] = useState(600);
   const svgRef = useRef(null);
@@ -35,7 +33,9 @@ export const PortfolioImpact = ({ impact }) => {
     return () => ro.disconnect();
   }, []);
 
+  const H = chartHeight;
   const PLOT_W = W - PAD.left - PAD.right;
+  const PLOT_H = H - PAD.top - PAD.bottom;
   const { metricLabel, series, stats, explanation } = impact;
 
   const ticks = niceTicks(Math.max(...series));

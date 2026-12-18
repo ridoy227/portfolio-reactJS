@@ -136,7 +136,7 @@ export const ServiceSection = () => {
         {/* Content Header */}
         <div className="service-header">
           <h2 className="service-title">
-            My <span className="highlight">Services</span>
+            How I <span className="highlight">Work</span>
           </h2>
           <p className="service-subtitle">
             A clear, repeatable workflow, from the first conversation to every next improvement.
